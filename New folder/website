@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Rivera | Portfolio</title>
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --dark: #0f0f1a;
+            --light: #e0e0ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Login Screen */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 26, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.5s ease;
+        }
+        
+        .login-container {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 40px 50px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            text-align: center;
+        }
+        
+        .login-container h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .login-container p {
+            color: #888;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: #1f1f2e;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+        
+        .error {
+            color: #ff6b6b;
+            margin-top: 15px;
+            min-height: 20px;
+        }
+        
+        /* Main Website */
+        #main-site {
+            display: none;
+        }
+        
+        header {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            padding: 8px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+        
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00d4ff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-content p {
+            font-size: 1.4rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #aaa;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--primary);
+            color: black;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        section {
+            padding: 100px 5%;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary);
+        }
+        
+        .about {
+            background: rgba(26, 26, 46, 0.6);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: #1a1a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.4s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-15px);
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #0a0a12;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-container">
+            <h1>Welcome</h1>
+            <p>Sign in to access Alex's Portfolio</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            
+            <div class="error" id="error-msg"></div>
+            
+            <p style="margin-top: 25px; font-size: 0.9rem; color: #666;">
+                Demo credentials:<br>
+                <strong>Username:</strong> alex<br>
+                <strong>Password:</strong> portfolio2026
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Website -->
+    <div id="main-site">
+        <header>
+            <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">Alex Rivera</div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Hi, I'm Alex Rivera</h1>
+                <p>Full Stack Developer &amp; UI/UX Designer crafting digital experiences with passion and precision.</p>
+                <a href="#projects" class="btn">View My Work</a>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about">
+            <h2>About Me</h2>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; line-height: 1.8;">
+                <p>I'm a passionate developer based in San Francisco with over 6 years of experience building modern web applications. 
+                I love turning ideas into beautiful, functional products using the latest technologies.</p>
+                <br>
+                <p>Currently focused on React, TypeScript, Node.js, and exploring AI-powered interfaces.</p>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/1015/600/400" alt="Project 1">
+                    <div class="card-body">
+                        <h3>AI Dashboard</h3>
+                        <p>Real-time analytics platform with machine learning insights.</p>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/237/600/400" alt="Project 2">
+                    <div class="card-body">
+                        <h3>E-commerce Platform</h3>
+                        <p>Modern online store with seamless checkout experience.</p>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/201/600/400" alt="Project 3">
+                    <div class="card-body">
+                        <h3>TaskFlow</h3>
+                        <p>Beautiful productivity app loved by thousands of users.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div style="text-align: center; max-width: 500px; margin: 0 auto;">
+                <p style="font-size: 1.2rem;">I'd love to hear from you!</p>
+                <p style="margin: 20px 0;">hello@alexrivera.dev</p>
+                <button onclick="alert('Thank you! (This is a demo)')" class="btn">Send Message</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Alex Rivera. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple authentication
+        const correctUsername = "alex";
+        const correctPassword = "portfolio2026";
+        
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-msg');
+            
+            if (username === correctUsername && password === correctPassword) {
+                // Successful login
+                document.getElementById('login-screen').style.opacity = '0';
+                
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-site').style.display = 'block';
+                }, 500);
+            } else {
+                errorMsg.textContent = "Invalid username or password. Try again.";
+                // Shake animation
+                const container = document.querySelector('.login-container');
+                container.style.animation = 'shake 0.4s';
+                setTimeout(() => container.style.animation = '', 400);
+            }
+        });
+        
+        // Logout function
+        function logout() {
+            if (confirm("Are you sure you want to logout?")) {
+                document.getElementById('main-site').style.display = 'none';
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('login-screen').style.opacity = '1';
+                
+                // Clear form
+                document.getElementById('login-form').reset();
+                document.getElementById('error-msg').textContent = '';
+            }
+        }
+        
+        // Add shake animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-10px); }
+                40%, 80% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape" && document.getElementById('main-site').style.display === 'block') {
+                logout();
+            }
+        });
+    </script>
+</body>
+</html>
